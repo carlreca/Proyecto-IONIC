@@ -1,0 +1,61 @@
+<!-- 
+  Estructura de Tarjetas Dinámicas:
+  He diseñado estas tarjetas (ion-card) para presentar la información de forma modular.
+  La sección 'Personal' incluye mi perfil como TSU en Informática y estudiante de Ingeniería.
+-->
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title style="text-transform: capitalize;">{{ folder }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- SECCIÓN: INFORMACIÓN PERSONAL -->
+  <!-- Cambiamos folder === 'personal' por folder?.toLowerCase() === 'personal' -->
+  <ion-card *ngIf="folder?.toLowerCase() === 'personal'">
+    <ion-card-header>
+      <ion-card-title>Datos Académicos</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p><strong>Perfil:</strong> TSU en Informática</p>
+      <p><strong>Carrera:</strong> Ingeniería en Sistemas e Informática</p>
+      <p><strong>Ubicación:</strong> Caracas, Venezuela</p>
+      <p><strong>Especialidad:</strong> Gestión de Infraestructura IT</p>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- SECCIÓN: INICIO -->
+  <!-- Cambiamos folder === 'inicio' por folder?.toLowerCase() === 'inicio' -->
+  <ion-card *ngIf="folder?.toLowerCase() === 'inicio'">
+    <ion-card-header>
+      <ion-card-title>Bienvenido</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      Esta es una aplicación desarrollada en Ionic para la evaluación de la universidad. 
+      Utiliza una arquitectura de componentes independientes (Standalone).
+    </ion-card-content>
+  </ion-card>
+
+  <!-- SECCIÓN: CONTACTO -->
+  <!-- Cambiamos folder === 'contacto' por folder?.toLowerCase() === 'contacto' -->
+  <ion-card *ngIf="folder?.toLowerCase() === 'contacto'">
+    <ion-card-header>
+      <ion-card-title>Información de Contacto</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list>
+        <ion-item>
+          <ion-icon name="mail-outline" slot="start"></ion-icon>
+          <ion-label>Sistemas@sistemasH61H2CM</ion-label>
+        </ion-item>
+        <ion-item>
+          <ion-icon name="logo-linkedin" slot="start"></ion-icon>
+          <ion-label>LinkedIn Profesional</ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
